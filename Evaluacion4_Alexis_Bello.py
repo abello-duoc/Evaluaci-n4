@@ -68,3 +68,56 @@ def agregar_estudiante(lista_estudiantes):
     #append agrega el diccionario al final de la lista
     lista_estudiantes.append(estudiante)
     print("Estudiante agregado correctamente.")
+
+#busca un estudiante por nombre en la lista
+def buscar_estudiante(lista_estudiantes, nombre_buscado):
+    #recoge las posciones de la lista
+    for posicion in range(len(lista_estudiantes)):
+        if lista_estudiantes[posicion]["nombre"] == nombre_buscado:
+            return posicion  #si lo encontro lo devuelve a donde esta
+    #si no lo encontro lo devuelve
+    return -1
+
+
+#Elimina al estudiante
+def eliminar_estudiante(lista_estudiantes):
+    nombre = input("Nombre del estudiante a eliminar: ")
+    #se ocupa el buscar_estudiante para ver si esta en la lista
+    posicion = buscar_estudiante(lista_estudiantes, nombre)
+    if posicion != -1:
+        #saca de la lista al estudiante
+        lista_estudiantes.pop(posicion)
+        print("Estudiante eliminado correctamente.")
+    else:
+        print("El estudiante " + nombre + " no se encuentra registrado.")
+
+
+#actualiza la lista de los estudiantes segun su nota
+def actualizar_estados(lista_estudiantes):
+    #for recorre cada diccionario de la lista
+    for estudiante in lista_estudiantes:
+        if estudiante["nota"] >= nota_minima:
+            estudiante["aprobado"] = True
+        else:
+            estudiante["aprobado"] = False
+
+
+#muestra los datos de un solo estudiante
+def mostrar_datos(estudiante):
+    print("Nombre:", estudiante["nombre"])
+    print("Edad:", estudiante["edad"])
+    print("Nota:", estudiante["nota"])
+    if estudiante["aprobado"] == True:
+        print("Estado: APROBADO")
+    else:
+        print("Estado: REPROBADO")
+
+
+#muestra todos los estudiantes
+def mostrar_estudiantes(lista_estudiantes):
+    actualizar_estados(lista_estudiantes)
+    print("\n=== LISTA DE ESTUDIANTES ===")
+    for estudiante in lista_estudiantes:
+        print()
+        mostrar_datos(estudiante)
+        print("********************************************")
