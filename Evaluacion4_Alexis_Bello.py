@@ -121,3 +121,37 @@ def mostrar_estudiantes(lista_estudiantes):
         print()
         mostrar_datos(estudiante)
         print("********************************************")
+
+#controla el menu Y llama a cada función
+def main():
+    #la lista empieza vacia
+    lista_estudiantes = []
+    opcion = 0
+
+    #hace que el ciclo que se repita hasta que el usuario elija el 6
+    while opcion != 6:
+        mostrar_menu()
+        opcion = leer_opcion()
+
+        if opcion == 1:
+            agregar_estudiante(lista_estudiantes)
+        elif opcion == 2:
+            nombre = input("Nombre del estudiante a buscar: ")
+            posicion = buscar_estudiante(lista_estudiantes, nombre)
+            if posicion != -1:
+                print("Estudiante encontrado en la posición", posicion)
+                mostrar_datos(lista_estudiantes[posicion])
+            else:
+                print("El estudiante " + nombre + " no se encuentra registrado.")
+        elif opcion == 3:
+            eliminar_estudiante(lista_estudiantes)
+        elif opcion == 4:
+            actualizar_estados(lista_estudiantes)
+            print("Estados actualizados correctamente.")
+        elif opcion == 5:
+            mostrar_estudiantes(lista_estudiantes)
+        elif opcion == 6:
+            print("Gracias por usar el sistema. Vuelva Pronto")
+
+#inicia el programa
+main()
